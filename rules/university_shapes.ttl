@@ -1,0 +1,11 @@
+@prefix ex: <https://example.org/university/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:EnrollmentShape a sh:NodeShape ;
+    sh:targetNode ex:ali ;
+    sh:property [
+        sh:path ex:enrolledIn ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class ex:Course ;
+    ] .

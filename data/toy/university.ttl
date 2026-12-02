@@ -1,0 +1,10 @@
+@prefix ex: <https://example.org/university/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+ex:ali rdf:type ex:Student .
+
+ex:ali ex:enrolledIn ex:course1 .
+ex:ali ex:enrolledIn ex:course2 .
+
+ex:course1 rdf:type ex:ResearchCourse .
+ex:course2 rdf:type ex:Course .
