@@ -7,6 +7,13 @@
 - Araştırmanın amacı, kapsamı ve haftalık çalışma takvimi değerlendirildi.
 - Kodların, araştırma notlarının ve deney sonuçlarının takibi için GitHub deposu oluşturuldu.
 - Araştırma problemi, başlangıç kapsamı ve planlanan değerlendirme yaklaşımı README dosyasında açıklandı.
+- Python sanal ortamı oluşturuldu; RDFLib, pySHACL ve OWL-RL
+  kütüphaneleri kuruldu. Paket sürümleri requirements.txt dosyasına kaydedildi.
+- Küçük bir üniversite örneği için RDF verisi, ontoloji ve SHACL şekli hazırlandı.
+- OWL RL kapanışı üzerinde SHACL doğrulaması çalıştırıldı ve maksimum
+  kayıt sayısı ihlali tespit edildi.
+- İki farklı tek-silme onarımı uygulandı ve sorgu cevaplarına etkileri karşılaştırıldı.
+- Çalışan örnek ve kurulum bağımlılıkları GitHub deposuna aktarıldı.
 
 ## Problem Üzerine İlk Değerlendirme
 
@@ -28,3 +35,18 @@ Bu örnek, onarım seçeneklerinin değişiklik sayısının yanında anlamsal e
 - Geliştirme ortamının kurulması ve araçların desteklediği kapsamın kontrol edilmesi.
 - Küçük bir RDF grafı üzerinde SHACL doğrulamasının gerçekleştirilmesi.
 - Alternatif onarımların çıkarımlar ve sorgu cevapları üzerindeki etkilerinin karşılaştırılması.
+
+## Küçük Örnekten Elde Edilen Bulgular
+
+Başlangıç grafında Ali'nin iki ders kaydı bulunmaktadır. SHACL şekli,
+Ali'nin tam olarak bir ders kaydına sahip olmasını gerektirmektedir.
+Doğrulama sonucunda sh:maxCount ihlali tespit edilmiştir.
+
+Ders 1 kaydının silinmesiyle SHACL uyumu sağlanmış, ancak Ali'nin
+araştırma dersine kayıtlı olduğunu döndüren sorgu cevabı kaybolmuştur.
+Ders 2 kaydının silinmesi de SHACL uyumunu sağlamıştır.Bu onarımda Ali'nin araştırma dersi sorgusundaki cevabı korunmuştur.
+
+Bu örnek, onarım seçeneklerinin değişiklik sayısına ek olarak sorgu
+cevapları üzerindeki etkileri bakımından değerlendirilmesine temel
+oluşturmaktadır. Henüz otomatik onarım seçimi, güvenilir çıkarım koruma
+ölçümü veya genel başarı değerlendirmesi yapılmamıştır.
