@@ -50,3 +50,24 @@ Bu örnek, onarım seçeneklerinin değişiklik sayısına ek olarak sorgu
 cevapları üzerindeki etkileri bakımından değerlendirilmesine temel
 oluşturmaktadır. Henüz otomatik onarım seçimi, güvenilir çıkarım koruma
 ölçümü veya genel başarı değerlendirmesi yapılmamıştır.
+## 3 Aralık 2026 — ASP Aracı Kurulum Çalışmaları
+
+- Java 21 ve Maven kuruldu; sürüm kontrolleri yapıldı.
+- SHACL onarım aracının kaynak kodu ve ihtiyaç duyduğu özel RDF4J dalı indirildi.
+- Windows ortamında karşılaşılan test hataları incelendi. Açık kalan
+  kaynakların kapatılması ve test kaynak yollarının düzeltilmesi için
+  yerel değişiklikler yapıldı.
+- Türkçe yerel ayarından kaynaklanan test hatası için Java,
+  İngilizce yerel ayarıyla çalıştırıldı.
+- RDF4J'nin SHACL modülü ve bağımlılıkları başarıyla derlendi.
+
+SHACL onarım aracının derlenmesi, clingo kurulumu ve araçla küçük
+örneğin çalıştırılması sonraki çalışmaya bırakıldı.
+
+### Kullanılan Kaynak Kod Sürümleri
+
+- shacl-repairs: e5b1cfa497a6d216fd5240d4c201b30776d2ecae
+- RDF4J, shacl-repairs dalı: e4586affece3388cc047b6a7cb033b0b59746d79
+
+RDF4J üzerinde yapılan yerel değişiklikler henüz yama dosyası olarak
+araştırma deposuna eklenmemiştir.
