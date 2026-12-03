@@ -1,0 +1,92 @@
+diff --git a/core/common/io/src/test/java/org/eclipse/rdf4j/common/io/ZipUtilTest.java b/core/common/io/src/test/java/org/eclipse/rdf4j/common/io/ZipUtilTest.java
+index 1ed0b7818d..74b5ddf659 100644
+--- a/core/common/io/src/test/java/org/eclipse/rdf4j/common/io/ZipUtilTest.java
++++ b/core/common/io/src/test/java/org/eclipse/rdf4j/common/io/ZipUtilTest.java
+@@ -40,12 +40,14 @@ public class ZipUtilTest {
+ 			out.closeEntry();
+ 		}
+ 
+-		ZipFile zf = new ZipFile(f);
+-		File subdir = new File(dir, "extract");
+-		subdir.mkdir();
+-		ZipUtil.extract(zf, subdir);
++		try (ZipFile zf = new ZipFile(f)) {
++			File subdir = new File(dir, "extract");
++			subdir.mkdir();
++			ZipUtil.extract(zf, subdir);
+ 
+-		assertTrue(new File(subdir, "helloworld.txt").exists(), () -> "File not extracted");
++			assertTrue(new File(subdir, "helloworld.txt").exists(),
++					() -> "File not extracted");
++		}
+ 	}
+ 
+ 	@Test
+@@ -60,14 +62,18 @@ public class ZipUtilTest {
+ 			out.closeEntry();
+ 		}
+ 
+-		ZipFile zf = new ZipFile(f);
+-		File subdir = new File(dir, "extract");
+-		subdir.mkdir();
+-		try {
+-			ZipUtil.extract(zf, subdir);
+-			fail("No exception thrown");
+-		} catch (IOException ioe) {
+-			assertTrue(ioe.getMessage().startsWith("Zip entry outside destination directory"));
++		try (ZipFile zf = new ZipFile(f)) {
++			File subdir = new File(dir, "extract");
++			subdir.mkdir();
++
++			try {
++				ZipUtil.extract(zf, subdir);
++				fail("No exception thrown");
++			} catch (IOException ioe) {
++				assertTrue(ioe.getMessage()
++						.startsWith(
++								"Zip entry outside destination directory"));
++			}
+ 		}
+ 	}
+ }
+diff --git a/core/sail/shacl/src/test/java/org/eclipse/rdf4j/sail/shacl/AbstractShaclTest.java b/core/sail/shacl/src/test/java/org/eclipse/rdf4j/sail/shacl/AbstractShaclTest.java
+index 6b9b3d3c5f..5bdf44b084 100644
+--- a/core/sail/shacl/src/test/java/org/eclipse/rdf4j/sail/shacl/AbstractShaclTest.java
++++ b/core/sail/shacl/src/test/java/org/eclipse/rdf4j/sail/shacl/AbstractShaclTest.java
+@@ -277,7 +277,9 @@ abstract public class AbstractShaclTest {
+ 				.flatMap(testCase -> Arrays.stream(Objects.requireNonNull(testCase.listFiles()))
+ 						.filter(s -> !s.getName().startsWith("."))
+ 						.map(File::getPath))
+-				.map(testCasePath -> testCasePath.replace(baseTestCasesPath, "test-cases"))
++				.map(testCasePath -> testCasePath
++						.replace(baseTestCasesPath, "test-cases")
++						.replace('\\', '/'))
+ 				.filter(testCasePath -> !ignoredTestCases.contains(testCasePath))
+ 				.sorted()
+ 				.collect(Collectors.toList());
+diff --git a/testsuites/sail/src/main/java/org/eclipse/rdf4j/testsuite/sail/EvaluationStrategyTest.java b/testsuites/sail/src/main/java/org/eclipse/rdf4j/testsuite/sail/EvaluationStrategyTest.java
+index 10ebbc3331..b3a884491a 100644
+--- a/testsuites/sail/src/main/java/org/eclipse/rdf4j/testsuite/sail/EvaluationStrategyTest.java
++++ b/testsuites/sail/src/main/java/org/eclipse/rdf4j/testsuite/sail/EvaluationStrategyTest.java
+@@ -39,6 +39,7 @@ import org.junit.jupiter.api.BeforeAll;
+ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.io.TempDir;
++import org.junit.jupiter.api.AfterEach;
+ 
+ /**
+  * Test cases for behavior of {@link DefaultEvaluationStrategy} and {@link QueryEvaluationMode} on base Sail
+@@ -96,6 +97,13 @@ public abstract class EvaluationStrategyTest {
+ 		return manager.getRepository(id);
+ 	}
+ 
++	@AfterEach
++	public void tearDown() {
++		if (manager != null) {
++			manager.shutDown();
++		}
++	}
++
+ 	@Test
+ 	public void testDatetimeSubtypesStrict() {
+ 		try (RepositoryConnection conn = strictRepo.getConnection()) {
